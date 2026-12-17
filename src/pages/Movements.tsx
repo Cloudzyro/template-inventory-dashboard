@@ -4,7 +4,7 @@ import type { MovementType } from "../data/inventory";
 import { longDate, signed, time, weekday } from "../lib/format";
 import { useInventory } from "../lib/store";
 
-const types: (MovementType | "All")[] = ["All", "Received", "Shipped", "Adjusted", "Moved"];
+const types: (MovementType | "All")[] = ["All", "Received", "Dispatched", "Adjusted", "Moved"];
 
 export function Movements() {
   const { movements, products } = useInventory();

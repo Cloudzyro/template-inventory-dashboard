@@ -15,7 +15,7 @@ import { todayISO } from "./format";
 // Replace these functions with calls to your API to save them for real.
 
 type Saved = { onHand: Record<string, number>; orders: PurchaseOrder[]; extraMovements: Movement[] };
-const KEY = "binwise-demo-v1";
+const KEY = "binwise-demo-v2";
 
 function load(): Saved | null {
   try {

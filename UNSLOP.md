@@ -15,10 +15,10 @@ None of: gradients, glows, gradient text, emoji, uppercase tracked labels, pill 
 
 ## Direction
 
-- Product: stock control for a small restaurant supply warehouse: what's low, what's on the way, what moved
+- Product: stock control for a small catering supply warehouse in Wakefield, West Yorkshire: what's low, what's on the way, what moved
 - Character: practical, sturdy, precise
 - World: warehouse aisles, yellow bin labels, safety floor markings, a clipboard of purchase orders
-- Moments: the mirrored received and shipped chart (deliveries in amber above the line, shipments in grey below) and the on-hand bars with a tick at each reorder point
+- Moments: the mirrored received and dispatched chart (deliveries in amber above the line, shipments in grey below) and the on-hand bars with a tick at each reorder point
 - Signature: bin locations printed like shelf labels (mono on label yellow), wherever a location appears
 
 ## Fixes

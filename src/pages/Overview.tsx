@@ -18,7 +18,7 @@ export function Overview() {
   const alerts = products
     .filter((p) => statusOf(p) !== "ok")
     .sort((a, b) => a.onHand / Math.max(1, a.reorderPoint) - b.onHand / Math.max(1, b.reorderPoint));
-  const shipped14 = dailyFlow.reduce((a, d) => a + d.out, 0);
+  const dispatched14 = dailyFlow.reduce((a, d) => a + d.out, 0);
   const received14 = dailyFlow.reduce((a, d) => a + d.in, 0);
   const total = products.length;
   const name = (sku: string) => products.find((p) => p.sku === sku)?.name ?? sku;
@@ -83,7 +83,7 @@ export function Overview() {
             <div>
               <h2 id="flow-title">Units in and out</h2>
               <p className="sub">
-                Last 14 days: {num(received14)} received, {num(shipped14)} shipped
+                Last 14 days: {num(received14)} received, {num(dispatched14)} dispatched
               </p>
             </div>
             <ul className="legend" aria-hidden="true">
@@ -91,7 +91,7 @@ export function Overview() {
                 <span className="key key-in" /> Received
               </li>
               <li>
-                <span className="key key-out" /> Shipped
+                <span className="key key-out" /> Dispatched
               </li>
             </ul>
           </header>

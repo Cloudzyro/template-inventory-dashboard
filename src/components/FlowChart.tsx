@@ -3,7 +3,7 @@ import { num, shortDate, weekday } from "../lib/format";
 
 type Day = { date: string; in: number; out: number };
 
-/** Units received above the line and shipped below it, one pair of bars per day */
+/** Units received above the line and dispatched below it, one pair of bars per day */
 export function FlowChart({ days }: { days: Day[] }) {
   const [active, setActive] = useState<number | null>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -34,7 +34,7 @@ export function FlowChart({ days }: { days: Day[] }) {
 
   return (
     <div className="flow" ref={box}>
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Units received and shipped per day, last 14 days" onPointerLeave={() => setActive(null)}>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Units received and dispatched per day, last 14 days" onPointerLeave={() => setActive(null)}>
         {ticks.map((t) => (
           <g key={t}>
             <line className={t === 0 ? "axis-zero" : "grid"} x1={pad.left} x2={W - pad.right} y1={zero - t * unit} y2={zero - t * unit} />
@@ -71,7 +71,7 @@ export function FlowChart({ days }: { days: Day[] }) {
               <span className="key key-in" aria-hidden="true" /> {num(days[active].in)} received
             </span>
             <span>
-              <span className="key key-out" aria-hidden="true" /> {num(days[active].out)} shipped
+              <span className="key key-out" aria-hidden="true" /> {num(days[active].out)} dispatched
             </span>
           </>
         )}
@@ -82,7 +82,7 @@ export function FlowChart({ days }: { days: Day[] }) {
           <tr>
             <th scope="col">Date</th>
             <th scope="col">Received</th>
-            <th scope="col">Shipped</th>
+            <th scope="col">Dispatched</th>
           </tr>
         </thead>
         <tbody>
